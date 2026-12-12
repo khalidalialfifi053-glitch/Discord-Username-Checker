@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Username Generator</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;padding:20px}
+button,select{padding:12px;margin:8px;border-radius:8px}
+button{background:#5865f2;color:white;border:0}
+#results{direction:ltr;text-align:left;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h2>Discord Username Generator</h2>
+<select id="type">
+<option value="3">ثلاثي</option>
+<option value="4">رباعي</option>
+<option value="5">شبه ثلاثي</option>
+</select>
+<br>
+<button onclick="generate()">توليد 100 يوزر</button>
+<button onclick="copy()">نسخ النتائج</button>
+<pre id="results"></pre>
+<script>
+function generate(){
+ const chars="abcdefghijklmnopqrstuvwxyz0123456789";
+ const type=document.getElementById("type").value;
+ let out=new Set();
+ while(out.size<100){
+  let s="";
+  let len=type==="5"?3:Number(type);
+  for(let i=0;i<len;i++)
+   s+=chars[Math.floor(Math.random()*chars.length)];
+  if(type==="5"){
+   let p=Math.floor(Math.random()*3)+1;
+   s=s.slice(0,p)+"_"+s.slice(p);
+  }
+  out.add(s);
+ }
+ document.getElementById("results").textContent=[...out].join("\n");
+}
+function copy(){
+ navigator.clipboard.writeText(
+ document.getElementById("results").textContent
+ );
+}
+</script>
+</body>
+</html>
